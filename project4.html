@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <title>TOM JAN</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="name"><a href="index.html">PROJEKTY</a></div>
+  <nav>
+    <a href="contact.html">kontakt</a>
+  </nav>
+</header>
+
+<section class="project-page">
+  <h1>DOM NA SIEKIERKACH</h1>
+  <P>Koncepcja 2025 | Dom jednorodzinny przy ulicy Kątnej na warszawskich siekierkach </p>
+  <p>Dom</p>
+
+  <img src="images/project4-1.jpg">
+
+<div class="comparison">
+
+  
+  <img
+    src="images/pzt.webp"
+    alt="test"
+    class="comparison-base"
+  >
+
+  <!-- Grafika odsłaniana suwakiem -->
+  <div class="comparison-overlay">
+    <img
+      src="images/analiza.webp"
+      alt="Druga wersja projektu"
+    >
+  </div>
+
+  <!-- Suwak -->
+  <input
+    type="range"
+    min="0"
+    max="100"
+    value="50"
+    aria-label="Przesuń suwak, aby porównać grafiki"
+    class="comparison-slider"
+  >
+
+  <!-- Widoczna linia i uchwyt -->
+  <div class="comparison-line">
+  </div>
+
+</div>
+  <img src="images/project4-7.jpg">
+  <img src="images/project4-5.webp">
+
+<footer class="footer">
+  <div class="footer-left">
+    © 2026 TOM JAN 
+  </div>
+
+  <div class="footer-right">
+    <a href="#top" class="back-to-top">↑</a>
+  </div>
+</footer>
+
+</section>
+
+<script>
+document.querySelectorAll('.comparison').forEach(function(box) {
+
+  const slider = box.querySelector('.comparison-slider');
+  const overlay = box.querySelector('.comparison-overlay');
+  const line = box.querySelector('.comparison-line');
+
+  function updateComparison() {
+    const value = Number(slider.value);
+
+    overlay.style.clipPath =
+      'inset(0 ' + (100 - value) + '% 0 0)';
+
+    line.style.left = value + '%';
+  }
+
+  slider.addEventListener('input', updateComparison);
+
+  // Ustawienie początkowe
+  updateComparison();
+
+});
+</script>
+
+</body>
+</html>
